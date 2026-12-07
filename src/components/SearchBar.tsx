@@ -19,19 +19,21 @@ export default function SearchBar({ value, onChange }: SearchBarProps) {
             placeholder="Find a runner — searches every year"
             value={value}
             onChange={handleChange}
-            InputProps={{
-                startAdornment: (
-                    <InputAdornment position="start">
-                        <SearchIcon sx={{ color: 'text.secondary' }} />
-                    </InputAdornment>
-                ),
-                endAdornment: value ? (
-                    <InputAdornment position="end">
-                        <IconButton aria-label="Clear search" size="small" edge="end" onClick={() => onChange('')}>
-                            <span aria-hidden style={{ fontSize: 18, lineHeight: 1 }}>×</span>
-                        </IconButton>
-                    </InputAdornment>
-                ) : null,
+            slotProps={{
+                input: {
+                    startAdornment: (
+                        <InputAdornment position="start">
+                            <SearchIcon sx={{ color: 'text.secondary' }} />
+                        </InputAdornment>
+                    ),
+                    endAdornment: value ? (
+                        <InputAdornment position="end">
+                            <IconButton aria-label="Clear search" size="small" edge="end" onClick={() => onChange('')}>
+                                <span aria-hidden style={{ fontSize: 18, lineHeight: 1 }}>×</span>
+                            </IconButton>
+                        </InputAdornment>
+                    ) : null,
+                },
             }}
             sx={{
                 bgcolor: 'background.paper',
